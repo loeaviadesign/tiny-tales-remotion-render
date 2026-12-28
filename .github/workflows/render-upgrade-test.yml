@@ -14,7 +14,9 @@ jobs:
           mkdir -p hero && cd hero && npm init -y >/dev/null && npm i puppeteer three@0.187
           ln -sfn $PWD/node_modules ../upgrade-test/node_modules
       - name: Render chunk
-        env: {START: "${{ matrix.chunk * 219 }}", END: "${{ matrix.chunk == 3 && 875 || (matrix.chunk + 1) * 219 }}"}
+        env:
+          START: "${{ matrix.chunk * 219 }}"
+          END: "${{ matrix.chunk == 3 && 875 || (matrix.chunk + 1) * 219 }}"
         run: cd upgrade-test && mkdir -p frames-fixed && node render.mjs
       - uses: actions/upload-artifact@v4
         with: {name: frames-${{ matrix.chunk }}, path: upgrade-test/frames-fixed}
@@ -35,3 +37,4 @@ jobs:
           ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv upgrade-test-fixed.mp4
       - uses: actions/upload-artifact@v4
         with: {name: upgrade-test-fixed, path: upgrade-test-fixed.mp4}
+
