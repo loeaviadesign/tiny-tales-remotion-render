@@ -1,0 +1,92 @@
+name: Render cat princess (Remotion)
+
+# Manual only. Never runs on push, so it can never spend minutes by surprise.
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "Render scale (0.5 = 540x960 proof, 1 = 1080x1920 final)"
+        required: true
+        default: "0.5"
+        type: choice
+        options: ["0.5", "0.75", "1"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-cat-princess
+  cancel-in-progress: false
+
+jobs:
+  # 1791 frames @30fps (59.7s) split into 9 parallel chunks of 199 frames.
+  chunk:
+    name: chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chunk: 0, start: 0,    end: 198 }
+          - { chunk: 1, start: 199,  end: 397 }
+          - { chunk: 2, start: 398,  end: 596 }
+          - { chunk: 3, start: 597,  end: 795 }
+          - { chunk: 4, start: 796,  end: 994 }
+          - { chunk: 5, start: 995,  end: 1193 }
+          - { chunk: 6, start: 1194, end: 1392 }
+          - { chunk: 7, start: 1393, end: 1591 }
+          - { chunk: 8, start: 1592, end: 1790 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install (exact lockfile)
+        run: npm ci --no-audit --no-fund
+      - name: Render chunk
+        env:
+          SCALE: ${{ inputs.scale }}
+        run: |
+          mkdir -p out
+          node scripts/render-cat.mjs ${{ matrix.start }} ${{ matrix.end }} \
+            out/cat-chunk-${{ matrix.chunk }}.mp4 "$SCALE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-chunk-${{ matrix.chunk }}
+          path: out/cat-chunk-${{ matrix.chunk }}.mp4
+          retention-days: 7
+          if-no-files-found: error
+
+  assemble:
+    name: assemble + mux audio
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cat-chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concat chunks and mux cat-princess-mix.wav
+        run: |
+          ls -lh chunks/
+          for i in 0 1 2 3 4 5 6 7 8; do echo "file 'chunks/cat-chunk-$i.mp4'"; done > concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy out-silent.mp4
+          ffmpeg -y -i out-silent.mp4 -i cat-princess-mix.wav \
+            -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k \
+            -shortest cat-princess-final.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,width,height,r_frame_rate \
+            -of default=noprint_wrappers=1 cat-princess-final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cat-princess-final
+          path: cat-princess-final.mp4
+          retention-days: 14
+          if-no-files-found: error
