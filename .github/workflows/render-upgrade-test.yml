@@ -15,9 +15,11 @@ jobs:
           ln -sfn $PWD/node_modules ../upgrade-test/node_modules
       - name: Render chunk
         env:
-          START: "${{ matrix.chunk * 219 }}"
-          END: "${{ matrix.chunk == 3 && 875 || (matrix.chunk + 1) * 219 }}"
-        run: cd upgrade-test && mkdir -p frames-fixed && node render.mjs
+          CHUNK: ${{ matrix.chunk }}
+        run: |
+          export START=$((CHUNK * 219))
+          if [ "$CHUNK" -eq 3 ]; then export END=875; else export END=$(((CHUNK + 1) * 219)); fi
+          cd upgrade-test && mkdir -p frames-fixed && node render.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.chunk }}
@@ -39,6 +41,10 @@ jobs:
           ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv upgrade-test-fixed.mp4
       - uses: actions/upload-artifact@v4
         with: {name: upgrade-test-fixed, path: upgrade-test-fixed.mp4}
+
+
+
+
 
 
 
