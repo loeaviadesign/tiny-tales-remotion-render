@@ -19,7 +19,9 @@ jobs:
           END: "${{ matrix.chunk == 3 && 875 || (matrix.chunk + 1) * 219 }}"
         run: cd upgrade-test && mkdir -p frames-fixed && node render.mjs
       - uses: actions/upload-artifact@v4
-        with: {name: frames-${{ matrix.chunk }}, path: upgrade-test/frames-fixed}
+        with:
+          name: frames-${{ matrix.chunk }}
+          path: upgrade-test/frames-fixed
   assemble:
     needs: render
     runs-on: ubuntu-latest
@@ -37,4 +39,6 @@ jobs:
           ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv upgrade-test-fixed.mp4
       - uses: actions/upload-artifact@v4
         with: {name: upgrade-test-fixed, path: upgrade-test-fixed.mp4}
+
+
 
