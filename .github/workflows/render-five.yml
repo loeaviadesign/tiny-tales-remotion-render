@@ -1,0 +1,118 @@
+name: Render five stickman (4K)
+on:
+  workflow_dispatch:
+    inputs:
+      scale:
+        description: "2 = 2160x3840 native 4K, 1 = 1080x1920"
+        required: true
+        default: "2"
+        type: choice
+        options: ["2", "1", "0.5"]
+permissions:
+  contents: read
+concurrency:
+  group: render-five
+  cancel-in-progress: false
+jobs:
+  chunk:
+    name: ${{ matrix.story }} chunk ${{ matrix.chunk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 0, start: 0, end: 215 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 1, start: 216, end: 431 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 2, start: 432, end: 647 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 3, start: 648, end: 863 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 4, start: 864, end: 1079 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 5, start: 1080, end: 1295 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 6, start: 1296, end: 1511 }
+          - { story: Story5Town, mix: story5-mix.wav, chunk: 7, start: 1512, end: 1723 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 0, start: 0, end: 190 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 1, start: 191, end: 381 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 2, start: 382, end: 572 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 3, start: 573, end: 763 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 4, start: 764, end: 954 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 5, start: 955, end: 1145 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 6, start: 1146, end: 1336 }
+          - { story: Story1Moon, mix: story1-mix.wav, chunk: 7, start: 1337, end: 1521 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 0, start: 0, end: 191 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 1, start: 192, end: 383 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 2, start: 384, end: 575 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 3, start: 576, end: 767 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 4, start: 768, end: 959 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 5, start: 960, end: 1151 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 6, start: 1152, end: 1343 }
+          - { story: Story2Sand, mix: story2-mix.wav, chunk: 7, start: 1344, end: 1528 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 0, start: 0, end: 217 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 1, start: 218, end: 435 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 2, start: 436, end: 653 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 3, start: 654, end: 871 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 4, start: 872, end: 1089 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 5, start: 1090, end: 1307 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 6, start: 1308, end: 1525 }
+          - { story: Story3Umbrella, mix: story3-mix.wav, chunk: 7, start: 1526, end: 1738 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 0, start: 0, end: 200 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 1, start: 201, end: 401 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 2, start: 402, end: 602 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 3, start: 603, end: 803 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 4, start: 804, end: 1004 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 5, start: 1005, end: 1205 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 6, start: 1206, end: 1406 }
+          - { story: Story4Snowman, mix: story4-mix.wav, chunk: 7, start: 1407, end: 1601 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Render chunk
+        env:
+          SCALE: ${{ inputs.scale }}
+        run: |
+          mkdir -p out
+          node scripts/render-five.mjs ${{ matrix.story }} ${{ matrix.start }} ${{ matrix.end }} out/${{ matrix.story }}-${{ matrix.chunk }}.mp4 "$SCALE" true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.story }}-chunk-${{ matrix.chunk }}
+          path: out/${{ matrix.story }}-${{ matrix.chunk }}.mp4
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    name: assemble ${{ matrix.story }}
+    needs: chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { story: Story5Town, mix: story5-mix.wav }
+          - { story: Story1Moon, mix: story1-mix.wav }
+          - { story: Story2Sand, mix: story2-mix.wav }
+          - { story: Story3Umbrella, mix: story3-mix.wav }
+          - { story: Story4Snowman, mix: story4-mix.wav }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.story }}-chunk-*
+          path: chunks
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Concat + mux
+        run: |
+          ls -lh chunks/
+          for i in 0 1 2 3 4 5 6 7; do echo "file 'chunks/${{ matrix.story }}-$i.mp4'"; done > concat.txt
+          ffmpeg -y -f concat -safe 0 -i concat.txt -c copy silent.mp4
+          ffmpeg -y -i silent.mp4 -i ${{ matrix.mix }} -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest ${{ matrix.story }}-final.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_type,width,height,r_frame_rate -of default=noprint_wrappers=1 ${{ matrix.story }}-final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.story }}-final
+          path: ${{ matrix.story }}-final.mp4
+          retention-days: 14
+          if-no-files-found: error
