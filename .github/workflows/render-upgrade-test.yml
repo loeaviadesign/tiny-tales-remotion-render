@@ -1,0 +1,37 @@
+name: Render upgrade test (shadow city)
+on: {workflow_dispatch: {}}
+permissions: {contents: read}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {chunk: [0,1,2,3]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - name: Install puppeteer + three
+        run: |
+          mkdir -p hero && cd hero && npm init -y >/dev/null && npm i puppeteer three@0.187
+          ln -sfn $PWD/node_modules ../upgrade-test/node_modules
+      - name: Render chunk
+        env: {START: "${{ matrix.chunk * 219 }}", END: "${{ matrix.chunk == 3 && 875 || (matrix.chunk + 1) * 219 }}"}
+        run: cd upgrade-test && mkdir -p frames-fixed && node render.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: frames-${{ matrix.chunk }}, path: upgrade-test/frames-fixed}
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - name: Assemble mp4 with captions + mix
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          mkdir -p frames && cp dl/frames-*/*.jpg frames/
+          ffmpeg -y -framerate 18 -i frames/%04d.jpg -i upgrade-test/audio/mix.wav \
+            -vf "ass=upgrade-test/captions.ass" -c:v libx264 -crf 17 -pix_fmt yuv420p \
+            -c:a aac -shortest upgrade-test-fixed.mp4
+          ffprobe -v error -show_entries stream=codec_type,width,height,duration -of csv upgrade-test-fixed.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: upgrade-test-fixed, path: upgrade-test-fixed.mp4}
