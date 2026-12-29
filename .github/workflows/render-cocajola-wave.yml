@@ -1,0 +1,107 @@
+name: Render Cocajola Wave (Blender)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6
+      - name: Blender 5.0.1
+        run: |
+          curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+          mkdir -p /tmp/blender
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version
+      - name: Engine at inspected commit
+        run: |
+          git clone https://github.com/CocajolaOffical/town-story-engine.git engine
+          cd engine
+          git checkout 709befbdfc002d8065014fffa1e86fe174f5b930
+          pip install -r requirements.txt
+          cp ../cocajola-wave/settings.json settings.json
+          python make_video.py new wave_town --script ../cocajola-wave/script.txt
+          cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
+      - name: Voice and check
+        working-directory: engine
+        env:
+          BLENDER: /tmp/blender/blender
+        run: |
+          python make_video.py voice wave_town --target 35
+          python make_video.py check wave_town 2>&1 | tee ../check-preview.log || true
+      - name: Preview render
+        working-directory: engine
+        env:
+          BLENDER: /tmp/blender/blender
+        run: xvfb-run -a python make_video.py preview wave_town
+      - name: Collect preview
+        run: |
+          mkdir -p out-preview
+          cp engine/bounce/clips/wave_town/out.mp4 out-preview/wave-preview.mp4
+          cp engine/bounce/clips/wave_town/sheet_*.jpg out-preview/ 2>/dev/null || true
+          cp check-preview.log out-preview/ || true
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-preview/wave-preview.mp4 | tee out-preview/probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaveTown-preview
+          path: out-preview
+  final:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6
+      - name: Blender 5.0.1
+        run: |
+          curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+          mkdir -p /tmp/blender
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version
+      - name: Engine at inspected commit
+        run: |
+          git clone https://github.com/CocajolaOffical/town-story-engine.git engine
+          cd engine
+          git checkout 709befbdfc002d8065014fffa1e86fe174f5b930
+          pip install -r requirements.txt
+          cp ../cocajola-wave/settings.json settings.json
+          python make_video.py new wave_town --script ../cocajola-wave/script.txt
+          cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
+      - name: Voice and check
+        working-directory: engine
+        env:
+          BLENDER: /tmp/blender/blender
+        run: |
+          python make_video.py voice wave_town --target 35
+          python make_video.py check wave_town 2>&1 | tee ../check-final.log || true
+      - name: Final render 1080x1920
+        working-directory: engine
+        env:
+          BLENDER: /tmp/blender/blender
+        run: xvfb-run -a python make_video.py final wave_town --jobs 3
+      - name: Collect final
+        run: |
+          mkdir -p out-final
+          cp engine/bounce/clips/wave_town/out.mp4 out-final/wave-final.mp4
+          cp engine/bounce/clips/wave_town/sheet_*.jpg out-final/ 2>/dev/null || true
+          cp check-final.log out-final/ || true
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-final.mp4 | tee out-final/probe.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaveTown-final
+          path: out-final
