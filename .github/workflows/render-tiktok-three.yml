@@ -2,7 +2,7 @@ name: Render TikTok three (1080x1920)
 # Compositions (30fps, 1080x1920), 6 chunks each:
 #   BlueTeeth 570 frames (19.0s)  -> audio1.mp3 at repo root
 #   HugDreams 795 frames (26.5s)  -> audio2.mp3 at repo root
-#   LastBite  540 frames (18.0s)  -> audio3.wav at repo root
+#   LastBite  540 frames (18.0s)  -> audio3.mp3 at repo root
 on:
   workflow_dispatch:
 permissions:
@@ -65,7 +65,7 @@ jobs:
         include:
           - { story: BlueTeeth, mix: audio1.mp3 }
           - { story: HugDreams, mix: audio2.mp3 }
-          - { story: LastBite, mix: audio3.wav }
+          - { story: LastBite, mix: audio3.mp3 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
