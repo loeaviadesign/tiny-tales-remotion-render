@@ -27,7 +27,7 @@ jobs:
           git clone https://github.com/CocajolaOffical/town-story-engine.git engine
           cd engine
           git checkout 709befbdfc002d8065014fffa1e86fe174f5b930
-          pip install -r requirements.txt
+          pip install -r requirements.txt kokoro-onnx
           cp ../cocajola-wave/settings.json settings.json
           python make_video.py new wave_town --script ../cocajola-wave/script.txt
           cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
@@ -78,7 +78,7 @@ jobs:
           git clone https://github.com/CocajolaOffical/town-story-engine.git engine
           cd engine
           git checkout 709befbdfc002d8065014fffa1e86fe174f5b930
-          pip install -r requirements.txt
+          pip install -r requirements.txt kokoro-onnx
           cp ../cocajola-wave/settings.json settings.json
           python make_video.py new wave_town --script ../cocajola-wave/script.txt
           cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
