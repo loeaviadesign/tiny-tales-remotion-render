@@ -156,7 +156,7 @@
      "at": "w3",
      "do": "fly",
      "dur": 1.2,
-     "h": 5.5,
+     "h": 4.2,
      "who": "nora"
     },
     {
@@ -186,12 +186,12 @@
    ],
    "place": {
     "milo": [
-     2.4,
+     1.9,
      0.0,
-     -12
+     -10
     ],
     "nora": [
-     -1.6,
+     -1.7,
      0.5,
      8
     ]
@@ -212,43 +212,47 @@
       "nora",
       "milo"
      ],
-     "size": "medium",
+     "size": "group",
      "height": "chest",
-     "az": -10,
+     "az": -20,
      "follow": true
     },
     {
      "at": "w8",
-     "on": "nora",
-     "size": "medium",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "group",
      "height": "chest",
-     "az": 10,
+     "az": 15,
      "follow": true
     }
    ]
   },
   {
-   "contacts": [
-    [
-     "nora",
-     "milo",
-     "w3",
-     "end"
-    ]
-   ],
    "do": [
     {
      "at": "w1",
      "do": "jump",
-     "dx": -1.6,
-     "height": 2.6,
+     "dx": -2.2,
+     "height": 2.3,
      "who": "milo"
+    },
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "milo",
+     "xy": [
+      -1.7,
+      0.5
+     ]
     },
     {
      "at": "w3",
      "do": "fly",
      "dur": 0.5,
-     "h": 3.5,
+     "h": 1.7,
      "who": "milo"
     },
     {
@@ -271,7 +275,7 @@
     }
    ],
    "flying": {
-    "nora": 3.5
+    "nora": 3.1
    },
    "life": [
     2,
@@ -279,14 +283,14 @@
    ],
    "place": {
     "milo": [
-     0.9,
+     1.7,
      0.5,
-     -8
+     -20
     ],
     "nora": [
-     -0.9,
+     -1.7,
      0.5,
-     8
+     20
     ]
    },
    "set": "park",
@@ -298,22 +302,21 @@
       "nora",
       "milo"
      ],
-     "size": "medium",
+     "size": "group",
      "height": "chest",
-     "az": -12,
+     "az": -30,
      "follow": true
     },
     {
-     "at": "w3",
+     "at": "w2",
      "on": [
       "nora",
       "milo"
      ],
-     "size": "medium",
+     "size": "group",
      "height": "chest",
-     "az": 12,
-     "follow": true,
-     "punch": "w3"
+     "az": 35,
+     "follow": true
     }
    ]
   },
@@ -349,8 +352,8 @@
     }
    ],
    "flying": {
-    "milo": 3.5,
-    "nora": 3.5
+    "milo": 1.9,
+    "nora": 3.1
    },
    "life": [
     3,
@@ -358,19 +361,19 @@
    ],
    "place": {
     "mayor": [
-     3.2,
+     3.6,
      0.5,
-     -10
+     -8
     ],
     "milo": [
-     -0.2,
+     -1.9,
      0.5,
-     0
+     -15
     ],
     "nora": [
-     -3.2,
+     -3.4,
      0.5,
-     10
+     15
     ]
    },
    "set": "school_front",
@@ -385,7 +388,7 @@
      ],
      "size": "group",
      "height": "chest",
-     "az": -10,
+     "az": -15,
      "follow": true
     },
     {
@@ -393,7 +396,7 @@
      "on": "mayor",
      "size": "medium",
      "height": "chest",
-     "az": 10,
+     "az": 0,
      "follow": true
     }
    ]
@@ -425,8 +428,8 @@
     }
    ],
    "flying": {
-    "milo": 3.5,
-    "nora": 3.5
+    "milo": 1.9,
+    "nora": 3.1
    },
    "life": [
     2,
@@ -434,14 +437,14 @@
    ],
    "place": {
     "milo": [
-     1.8,
+     -0.2,
      0.5,
-     -8
+     -12
     ],
     "nora": [
-     -1.8,
+     -1.7,
      0.5,
-     8
+     12
     ]
    },
    "set": "park",
@@ -453,9 +456,9 @@
       "nora",
       "milo"
      ],
-     "size": "medium",
+     "size": "group",
      "height": "chest",
-     "az": -10,
+     "az": -20,
      "follow": true
     },
     {
@@ -464,9 +467,9 @@
       "nora",
       "milo"
      ],
-     "size": "medium",
+     "size": "group",
      "height": "chest",
-     "az": 10,
+     "az": 15,
      "follow": true
     }
    ]
@@ -616,7 +619,7 @@
      "do": "point",
      "who": "nora",
      "xy": [
-      0.5,
+      0.0,
       1.0
      ]
     },
@@ -637,7 +640,7 @@
      "do": "point",
      "who": "nora",
      "xy": [
-      4.5,
+      5.0,
       0.5
      ]
     },
@@ -660,17 +663,17 @@
    ],
    "place": {
     "grandma": [
-     4.2,
+     5.0,
      0.5,
      -10
     ],
     "mayor": [
-     0.4,
+     0.0,
      0.5,
      0
     ],
     "nora": [
-     -4.0,
+     -4.8,
      0.5,
      10
     ]
@@ -695,7 +698,7 @@
      "on": "mayor",
      "size": "medium",
      "height": "chest",
-     "az": 8,
+     "az": 0,
      "follow": true
     },
     {
@@ -703,7 +706,7 @@
      "on": "grandma",
      "size": "medium",
      "height": "chest",
-     "az": -8,
+     "az": 0,
      "follow": true
     }
    ]
