@@ -1,1 +1,718 @@
-{"beats":[{"do":[{"at":"w0","do":"wave","who":"nora"},{"at":"w0","do":"fly","dur":0.9,"h":7,"who":"nora"},{"at":"w6","do":"face","face":"joy","who":"nora"},{"at":"w6","do":"shock","who":"milo"},{"at":"w7","do":"point","who":"milo","xy":[-2.5,0.5]}],"life":[3,1],"place":{"milo":[3.0,0.5,-20],"nora":[-2.5,0.5,20]},"set":"school_front","sfx":[["sparkle","w0",0.5]],"text":"Wave in this town, and you float straight up."},{"do":[{"at":"w1","do":"wave","who":"nora"},{"at":"w1","do":"fly","dur":0.7,"h":4,"who":"nora"},{"at":"w3","do":"wave","who":"milo"},{"at":"w3","do":"face","face":"happy","who":"milo"}],"life":[2,0],"place":{"milo":[3.0,0.0,-25],"nora":[-3.0,0.0,25]},"set":"driveway","text":"Nora waved at Milo every morning."},{"do":[{"at":"w3","do":"wave","who":"nora"},{"at":"w3","do":"fly","dur":1.2,"h":9,"who":"nora"},{"at":"w8","do":"face","face":"joy","who":"nora"},{"at":"w8","do":"shock","who":"milo"},{"at":"w9","do":"point","who":"milo","xy":[-2.0,1.0]}],"life":[3,1],"place":{"milo":[3.5,0.0,-20],"nora":[-2.0,1.0,15]},"set":"park","sfx":[["rise","w8",0.5]],"text":"One day she waved with both arms, and she kept rising."},{"contacts":[["nora","milo","w3","end"]],"do":[{"at":"w1","do":"jump","dx":-1.2,"height":3.2,"who":"milo"},{"at":"w3","do":"fly","dur":0.5,"h":5,"who":"milo"},{"at":"w3","do":"face","face":"shock","who":"nora"},{"at":"w8","do":"face","face":"joy","who":"nora"},{"at":"w9","do":"face","face":"joy","who":"milo"}],"flying":{"nora":5},"life":[2,1],"place":{"milo":[1.4,0.5,-10],"nora":[-1.0,1.0,10]},"set":"park","text":"Milo jumped and grabbed her shoe, so they floated together."},{"do":[{"at":"w1","do":"wave","who":"nora"},{"at":"w1","do":"wave","who":"milo"},{"at":"w4","do":"face","face":"shock","who":"mayor"},{"at":"w7","do":"wave","who":"mayor"},{"at":"w8","do":"fly","dur":0.7,"h":4,"who":"mayor"}],"flying":{"milo":6,"nora":6},"life":[3,1],"place":{"mayor":[4.0,0.5,-20],"milo":[-0.5,0.5,0],"nora":[-4.0,0.5,20]},"set":"school_front","text":"They waved at the mayor, and he waved back from the street."},{"do":[{"at":"w0","do":"wave","who":"nora"},{"at":"w5","do":"land","dur":1.4,"who":"nora"},{"at":"w6","do":"land","dur":1.4,"who":"milo"},{"at":"w7","do":"face","face":"happy","who":"nora"}],"flying":{"milo":6,"nora":6},"life":[2,1],"place":{"milo":[2.5,0.5,-15],"nora":[-2.0,0.5,15]},"set":"park","text":"Then Nora stopped waving, and they floated slowly down."},{"do":[{"at":"w1","do":"land","dur":0.8,"who":"nora"},{"at":"w1","do":"land","dur":0.8,"who":"milo"},{"at":"w2","do":"face","face":"joy","who":"nora"},{"at":"w2","do":"face","face":"joy","who":"milo"},{"at":"w4","do":"hop","who":"nora"}],"flying":{"milo":3.5,"nora":3.5},"life":[3,1],"place":{"milo":[2.5,0.5,-20],"nora":[-2.0,0.5,20]},"set":"park","text":"They landed laughing in the park."},{"do":[{"at":"w0","do":"face","face":"joy","who":"nora"},{"at":"w6","do":"wave","who":"nora"},{"at":"w6","do":"fly","dur":0.7,"h":3.5,"who":"nora"},{"at":"w6","do":"wave","who":"milo"}],"life":[2,1],"place":{"milo":[3.0,0.5,-15],"nora":[-1.0,0.5,10]},"set":"school_front","sfx":[["ding","w0",0.5]],"text":"Like and subscribe if you would wave too."},{"do":[{"at":"w1","do":"point","who":"nora","xy":[0.5,1.0]},{"at":"w3","do":"wave","who":"mayor"},{"at":"w3","do":"fly","dur":0.7,"h":3,"who":"mayor"},{"at":"w8","do":"point","who":"nora","xy":[4.5,0.5]},{"at":"w10","do":"wave","who":"grandma"},{"at":"w10","do":"fly","dur":0.7,"h":3,"who":"grandma"}],"life":[2,1],"place":{"grandma":[4.5,0.5,-25],"mayor":[0.5,1.0,-10],"nora":[-4.0,0.5,25]},"set":"park","text":"Vote one to wave at the mayor, or two to wave at grandma."}],"cast":{"grandma":"grandma","mayor":"mayor","milo":"milo","nora":"nora"}}
+{
+ "beats": [
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w0",
+     "do": "fly",
+     "dur": 0.9,
+     "h": 4.5,
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "milo"
+    },
+    {
+     "at": "w7",
+     "do": "point",
+     "who": "milo",
+     "xy": [
+      -2.5,
+      0.5
+     ]
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "milo": [
+     2.2,
+     0.5,
+     -15
+    ],
+    "nora": [
+     -1.8,
+     0.5,
+     10
+    ]
+   },
+   "set": "school_front",
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.5
+    ]
+   ],
+   "text": "Wave in this town, and you float straight up.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -15,
+     "follow": true,
+     "move": "push",
+     "amount": 0.2
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w1",
+     "do": "fly",
+     "dur": 0.7,
+     "h": 4,
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "milo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "happy",
+     "who": "milo"
+    },
+    {
+     "at": "w5",
+     "do": "nod",
+     "who": "milo"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "place": {
+    "milo": [
+     2.0,
+     0.0,
+     -12
+    ],
+    "nora": [
+     -2.0,
+     0.0,
+     12
+    ]
+   },
+   "set": "driveway",
+   "text": "Nora waved at Milo every morning.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "nora",
+     "side": "l"
+    },
+    {
+     "at": "w3",
+     "do": "fly",
+     "dur": 1.2,
+     "h": 5.5,
+     "who": "nora"
+    },
+    {
+     "at": "w8",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "milo"
+    },
+    {
+     "at": "w9",
+     "do": "point",
+     "who": "milo",
+     "xy": [
+      -2.0,
+      1.0
+     ]
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "milo": [
+     2.4,
+     0.0,
+     -12
+    ],
+    "nora": [
+     -1.6,
+     0.5,
+     8
+    ]
+   },
+   "set": "park",
+   "sfx": [
+    [
+     "rise",
+     "w8",
+     0.5
+    ]
+   ],
+   "text": "One day she waved with both arms, and she kept rising.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "nora",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "contacts": [
+    [
+     "nora",
+     "milo",
+     "w3",
+     "end"
+    ]
+   ],
+   "do": [
+    {
+     "at": "w1",
+     "do": "jump",
+     "dx": -1.6,
+     "height": 2.6,
+     "who": "milo"
+    },
+    {
+     "at": "w3",
+     "do": "fly",
+     "dur": 0.5,
+     "h": 3.5,
+     "who": "milo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w8",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w9",
+     "do": "face",
+     "face": "joy",
+     "who": "milo"
+    }
+   ],
+   "flying": {
+    "nora": 3.5
+   },
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "milo": [
+     0.9,
+     0.5,
+     -8
+    ],
+    "nora": [
+     -0.9,
+     0.5,
+     8
+    ]
+   },
+   "set": "park",
+   "text": "Milo jumped and grabbed her shoe, so they floated together.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -12,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 12,
+     "follow": true,
+     "punch": "w3"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w1",
+     "do": "wave",
+     "who": "milo"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "shock",
+     "who": "mayor"
+    },
+    {
+     "at": "w7",
+     "do": "wave",
+     "who": "mayor"
+    },
+    {
+     "at": "w8",
+     "do": "fly",
+     "dur": 0.7,
+     "h": 3,
+     "who": "mayor"
+    }
+   ],
+   "flying": {
+    "milo": 3.5,
+    "nora": 3.5
+   },
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "mayor": [
+     3.2,
+     0.5,
+     -10
+    ],
+    "milo": [
+     -0.2,
+     0.5,
+     0
+    ],
+    "nora": [
+     -3.2,
+     0.5,
+     10
+    ]
+   },
+   "set": "school_front",
+   "text": "They waved at the mayor, and he waved back from the street.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo",
+      "mayor"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w5",
+     "do": "land",
+     "dur": 1.4,
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "land",
+     "dur": 1.4,
+     "who": "milo"
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "face": "happy",
+     "who": "nora"
+    }
+   ],
+   "flying": {
+    "milo": 3.5,
+    "nora": 3.5
+   },
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "milo": [
+     1.8,
+     0.5,
+     -8
+    ],
+    "nora": [
+     -1.8,
+     0.5,
+     8
+    ]
+   },
+   "set": "park",
+   "text": "Then Nora stopped waving, and they floated slowly down.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "land",
+     "dur": 0.8,
+     "who": "nora"
+    },
+    {
+     "at": "w1",
+     "do": "land",
+     "dur": 0.8,
+     "who": "milo"
+    },
+    {
+     "at": "w2",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w2",
+     "do": "face",
+     "face": "joy",
+     "who": "milo"
+    },
+    {
+     "at": "w4",
+     "do": "hop",
+     "who": "nora"
+    },
+    {
+     "at": "w4",
+     "do": "nod",
+     "who": "milo"
+    }
+   ],
+   "flying": {
+    "milo": 2.5,
+    "nora": 2.5
+   },
+   "life": [
+    3,
+    1
+   ],
+   "place": {
+    "milo": [
+     1.9,
+     0.5,
+     -10
+    ],
+    "nora": [
+     -1.9,
+     0.5,
+     10
+    ]
+   },
+   "set": "park",
+   "text": "They landed laughing in the park.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "fly",
+     "dur": 0.7,
+     "h": 2.5,
+     "who": "nora"
+    },
+    {
+     "at": "w6",
+     "do": "wave",
+     "who": "milo"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "milo": [
+     2.0,
+     0.5,
+     -10
+    ],
+    "nora": [
+     -1.6,
+     0.5,
+     8
+    ]
+   },
+   "set": "school_front",
+   "sfx": [
+    [
+     "ding",
+     "w0",
+     0.5
+    ]
+   ],
+   "text": "Like and subscribe if you would wave too.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "mayor"
+    },
+    {
+     "at": "w3",
+     "do": "fly",
+     "dur": 0.7,
+     "h": 2.5,
+     "who": "mayor"
+    },
+    {
+     "at": "w8",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      4.5,
+      0.5
+     ]
+    },
+    {
+     "at": "w10",
+     "do": "wave",
+     "who": "grandma"
+    },
+    {
+     "at": "w10",
+     "do": "fly",
+     "dur": 0.7,
+     "h": 2.5,
+     "who": "grandma"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "place": {
+    "grandma": [
+     4.2,
+     0.5,
+     -10
+    ],
+    "mayor": [
+     0.4,
+     0.5,
+     0
+    ],
+    "nora": [
+     -4.0,
+     0.5,
+     10
+    ]
+   },
+   "set": "park",
+   "text": "Vote one to wave at the mayor, or two to wave at grandma.",
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "mayor",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -8,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "mayor",
+     "size": "medium",
+     "height": "chest",
+     "az": 8,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "grandma",
+     "size": "medium",
+     "height": "chest",
+     "az": -8,
+     "follow": true
+    }
+   ]
+  }
+ ],
+ "cast": {
+  "grandma": "grandma",
+  "mayor": "mayor",
+  "milo": "milo",
+  "nora": "nora"
+ }
+}
