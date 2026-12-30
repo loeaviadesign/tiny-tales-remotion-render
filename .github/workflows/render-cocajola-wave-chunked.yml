@@ -51,6 +51,9 @@ jobs:
           git checkout "$ENGINE_COMMIT"
           pip install -r requirements.txt kokoro-onnx
           cp ../cocajola-wave/settings.json settings.json
+          # FIX 2026-12-30: huge one-word captions (cap 34->60/540 width, thicker stroke)
+          sed -i 's/cap=34.0 \/ 540, base=0.61/cap=60.0 \/ 540, base=0.57/; s/stroke=5.0 \/ 540/stroke=7.0 \/ 540/' bounce/tools/post.py
+          grep -n 'STYLES\["word"\]' -A1 bounce/tools/post.py
           python make_video.py new wave_town --script ../cocajola-wave/script.txt
           cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
           python make_video.py voice wave_town --target 35
@@ -129,6 +132,9 @@ jobs:
           git checkout "$ENGINE_COMMIT"
           pip install -r requirements.txt
           cp ../cocajola-wave/settings.json settings.json
+          # FIX 2026-12-30: huge one-word captions (cap 34->60/540 width, thicker stroke)
+          sed -i 's/cap=34.0 \/ 540, base=0.61/cap=60.0 \/ 540, base=0.57/; s/stroke=5.0 \/ 540/stroke=7.0 \/ 540/' bounce/tools/post.py
+          grep -n 'STYLES\["word"\]' -A1 bounce/tools/post.py
           mkdir -p bounce/clips/wave_town/audio
       - uses: actions/download-artifact@v4
         with:
@@ -176,6 +182,9 @@ jobs:
           git checkout "$ENGINE_COMMIT"
           pip install -r requirements.txt
           cp ../cocajola-wave/settings.json settings.json
+          # FIX 2026-12-30: huge one-word captions (cap 34->60/540 width, thicker stroke)
+          sed -i 's/cap=34.0 \/ 540, base=0.61/cap=60.0 \/ 540, base=0.57/; s/stroke=5.0 \/ 540/stroke=7.0 \/ 540/' bounce/tools/post.py
+          grep -n 'STYLES\["word"\]' -A1 bounce/tools/post.py
           mkdir -p bounce/clips/wave_town/audio
       - uses: actions/download-artifact@v4
         with:
@@ -207,12 +216,12 @@ jobs:
       - name: Collect final
         run: |
           mkdir -p out-final
-          cp "$CLIP/out.mp4" out-final/wave-final.mp4
+          cp "$CLIP/out.mp4" out-final/wave-final-fixed.mp4
           cp "$CLIP"/sheet_*.jpg out-final/ 2>/dev/null || true
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-final.mp4 | tee out-final/probe.txt
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-final-fixed.mp4 | tee out-final/probe.txt
           ls -lh out-final
       - uses: actions/upload-artifact@v4
         with:
-          name: WaveTown-final
+          name: WaveTown-final-fixed
           path: out-final
           if-no-files-found: error
