@@ -1,0 +1,579 @@
+{
+ "cast": {
+  "nora": "nora",
+  "milo": "milo",
+  "mayor": "mayor",
+  "grandma": "grandma"
+ },
+ "beats": [
+  {
+   "text": "In this town, lost things come back before you lose them.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.6,
+     0.5,
+     10
+    ],
+    "milo": [
+     2.6,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.5
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "Nora found her red ribbon in the lost and found box.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.4,
+     0.5,
+     10
+    ],
+    "grandma": [
+     2.4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w6",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w9",
+     "do": "nod",
+     "who": "grandma"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Its tag said tomorrow. But she was still wearing it.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.4,
+     0.5,
+     10
+    ],
+    "milo": [
+     2.4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w2",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.4
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Milo's key was there too, one day before he lost it.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -3.0,
+     0.5,
+     10
+    ],
+    "milo": [
+     0.0,
+     0.5,
+     0
+    ],
+    "grandma": [
+     3.0,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "milo",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "milo"
+    },
+    {
+     "at": "w9",
+     "do": "nod",
+     "who": "grandma"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Every single item arrived exactly one day early.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -3.2,
+     0.5,
+     10
+    ],
+    "milo": [
+     0.0,
+     0.5,
+     0
+    ],
+    "mayor": [
+     3.2,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "mayor"
+    },
+    {
+     "at": "w7",
+     "do": "nod",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo",
+      "mayor"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "The old keeper only smiled. Check the bottom, dear.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.6,
+     0.5,
+     12
+    ],
+    "grandma": [
+     2.6,
+     0.5,
+     -12
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "wave",
+     "who": "grandma"
+    },
+    {
+     "at": "w6",
+     "do": "point",
+     "who": "grandma",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "nora"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "Like and subscribe if you would look inside.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.0,
+     0.5,
+     8
+    ],
+    "milo": [
+     2.0,
+     0.5,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "at": "w0",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w0",
+     "do": "face",
+     "who": "nora",
+     "face": "happy"
+    },
+    {
+     "at": "w5",
+     "do": "wave",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "At the bottom was a photograph of Nora, tomorrow.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.6,
+     0.5,
+     10
+    ],
+    "milo": [
+     2.6,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w8",
+     "do": "shock",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w7",
+     0.5
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "She stood by the river, somewhere she had never been.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -3.0,
+     0.5,
+     12
+    ],
+    "grandma": [
+     3.0,
+     0.5,
+     -12
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "who": "nora",
+     "face": "shock"
+    },
+    {
+     "at": "w9",
+     "do": "nod",
+     "who": "grandma"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "On the back, her name, and one warning. Do not go.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.2,
+     0.5,
+     10
+    ],
+    "grandma": [
+     2.2,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w9",
+     "do": "nod",
+     "who": "grandma"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w8",
+     0.6
+    ]
+   ]
+  }
+ ]
+}
