@@ -1,0 +1,579 @@
+{
+ "cast": {
+  "nora": "nora",
+  "milo": "milo",
+  "mayor": "mayor",
+  "grandma": "grandma"
+ },
+ "beats": [
+  {
+   "text": "Grandma looked at the footprints, then at Nora.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.4,
+     0.5,
+     10
+    ],
+    "grandma": [
+     2.4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "grandma",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "nod",
+     "who": "grandma"
+    },
+    {
+     "at": "w7",
+     "do": "shock",
+     "who": "nora"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Child, when did you move to this town?",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.2,
+     0.5,
+     10
+    ],
+    "grandma": [
+     2.2,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "grandma",
+     "xy": [
+      -2.2,
+      0.5
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "nod",
+     "who": "nora"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "life": [
+    1,
+    0
+   ]
+  },
+  {
+   "text": "Exactly one year ago today.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.0,
+     0.5,
+     8
+    ],
+    "milo": [
+     2.0,
+     0.5,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "at": "w1",
+     "do": "nod",
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "shock",
+     "who": "milo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "who": "milo",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Like and subscribe if the truth surprised you.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -2.0,
+     0.5,
+     8
+    ],
+    "milo": [
+     2.0,
+     0.5,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "at": "w0",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w0",
+     "do": "face",
+     "who": "nora",
+     "face": "happy"
+    },
+    {
+     "at": "w5",
+     "do": "wave",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "The extra chair appeared the morning you arrived.",
+   "set": "park",
+   "place": {
+    "grandma": [
+     -3.0,
+     0.5,
+     10
+    ],
+    "nora": [
+     0.0,
+     0.5,
+     0
+    ],
+    "mayor": [
+     3.0,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "grandma",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w7",
+     "do": "nod",
+     "who": "mayor"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "grandma",
+      "nora",
+      "mayor"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.5
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "This town always makes room for one more person.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -3.2,
+     0.5,
+     10
+    ],
+    "milo": [
+     0.0,
+     0.5,
+     0
+    ],
+    "grandma": [
+     3.2,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "grandma"
+    },
+    {
+     "at": "w5",
+     "do": "wave",
+     "who": "milo"
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "who": "nora",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "Nora sat in the extra chair. One hundred and one, perfect.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.6,
+     0.5,
+     10
+    ],
+    "milo": [
+     2.6,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w2",
+     "do": "hop",
+     "who": "nora"
+    },
+    {
+     "at": "w5",
+     "do": "face",
+     "who": "nora",
+     "face": "joy"
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "who": "milo",
+     "face": "joy"
+    },
+    {
+     "at": "w7",
+     "do": "wave",
+     "who": "milo"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5",
+     0.6
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "The next morning, every chair matched every person.",
+   "set": "school_front",
+   "place": {
+    "nora": [
+     -3.0,
+     0.5,
+     10
+    ],
+    "milo": [
+     0.0,
+     0.5,
+     0
+    ],
+    "mayor": [
+     3.0,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "nod",
+     "who": "nora"
+    },
+    {
+     "at": "w5",
+     "do": "nod",
+     "who": "milo"
+    },
+    {
+     "at": "w6",
+     "do": "wave",
+     "who": "mayor"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo",
+      "mayor"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "life": [
+    3,
+    1
+   ]
+  },
+  {
+   "text": "Until Nora counted one hundred and two chairs.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.6,
+     0.5,
+     10
+    ],
+    "grandma": [
+     2.6,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "who": "grandma",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "grandma"
+     ],
+     "size": "group",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.5
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Someone new was coming to town.",
+   "set": "park",
+   "place": {
+    "nora": [
+     -2.4,
+     0.5,
+     10
+    ],
+    "milo": [
+     2.4,
+     0.5,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "at": "w2",
+     "do": "wave",
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "milo"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "who": "nora",
+     "face": "joy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nora",
+      "milo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 10,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.5
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ]
+  }
+ ]
+}
