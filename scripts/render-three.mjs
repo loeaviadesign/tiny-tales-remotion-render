@@ -32,7 +32,7 @@ if (endFrame >= composition.durationInFrames) {
 fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
 let last = 0;
 await renderMedia({
-  composition, serveUrl, codec: "h264", crf: 16, scale: 1, outputLocation: output,
+  composition, serveUrl, codec: "h264", crf: 16, scale: Number(process.env.SCALE || 1), outputLocation: output,
   frameRange: [startFrame, endFrame], chromiumOptions, timeoutInMilliseconds: 900000, concurrency: 1,
   onProgress: ({ renderedFrames }) => {
     if (renderedFrames - last >= 10) { last = renderedFrames;
