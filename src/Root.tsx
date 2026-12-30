@@ -1,5 +1,6 @@
 import React from "react";
-import {Composition} from "remotion";
-import {ThreeShort} from "./videos/three/Three";
-const DEFS=[{id:"BlueTeeth",frames:570},{id:"HugDreams",frames:795},{id:"LastBite",frames:540}];
-export const RemotionRoot:React.FC=()=>(<>{DEFS.map(d=>(<Composition key={d.id} id={d.id} component={()=><ThreeShort id={d.id}/>} durationInFrames={d.frames} fps={30} width={1080} height={1920}/>))}</>);
+import { Composition } from "remotion";
+import { DoorwayStrong } from "./videos/strong/DoorwayStrong";
+export const RemotionRoot: React.FC = () => (
+  <Composition id="DoorwayStrong" component={DoorwayStrong} durationInFrames={765} fps={30} width={1080} height={1920} />
+);
