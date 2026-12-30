@@ -584,18 +584,19 @@ function update(w: World, t: number) {
     c.head.rotation.y = s2 * 0.38; c.head.rotation.z = s2 * 0.06;
   }
   // Lip-sync: cavity/tongue/teeth scale with speech, jaw drops a little,
-  // closed frown arc returns in pauses. Sized to read at phone size.
+  // closed frown arc returns in pauses. Opening kept MODEST/natural
+  // (Loge 2026-12-30: "الفم مفتوح عدله شوي") — clearly moving, never gaping.
   const mo = mouthOpen(t);
   c.mouthCavity.visible = mo > 0.05;
-  c.mouthCavity.scale.set(0.95 - mo * 0.14, 0.1 + mo * 1.1, 0.34);
-  c.mouthCavity.position.y = -0.285 - mo * 0.022;
-  c.mouthTongue.visible = mo > 0.3;
-  c.mouthTongue.scale.set(1, 0.3 + mo * 0.35, 0.35);
-  c.mouthTongue.position.y = -0.325 - mo * 0.03;
-  c.mouthTeeth.visible = mo > 0.35;
+  c.mouthCavity.scale.set(0.9 - mo * 0.08, 0.08 + mo * 0.55, 0.34);
+  c.mouthCavity.position.y = -0.285 - mo * 0.012;
+  c.mouthTongue.visible = mo > 0.55;
+  c.mouthTongue.scale.set(0.85, 0.22 + mo * 0.2, 0.35);
+  c.mouthTongue.position.y = -0.318 - mo * 0.016;
+  c.mouthTeeth.visible = mo > 0.45;
   c.mouthClosed.visible = mo <= 0.32;
-  c.jaw.position.y = -0.24 - mo * 0.035;
-  c.head.rotation.x += mo * 0.035 * Math.sin(t * 27 + Math.sin(t * 4.1) * 1.6);
+  c.jaw.position.y = -0.24 - mo * 0.018;
+  c.head.rotation.x += mo * 0.02 * Math.sin(t * 27 + Math.sin(t * 4.1) * 1.6);
   // Thought cloud: SMALLER than doorway opening and kept INSIDE it on screen
   // (old cloud crossed/clipped the jamb — "clouds entering the door").
   // Solid -> dissolve on "gone" (2.55) -> reform on walk-back (15.0) -> vote left.
@@ -647,57 +648,50 @@ function update(w: World, t: number) {
     (h as THREE.Sprite).scale.setScalar(heartK * (0.22 + ph * 0.2));
   });
 }
-// Cinematic camera: eye-level (y~3.0), CLOSE (girl ~75% of frame height like the
-// still), slow dolly-in + gentle arcs for doorway parallax. Old camera was far
-// and high — girl tiny in a tall empty frame.
+// Cinematic camera: eye-level (y~3.0), CLOSE like the still, slow dolly-in +
+// gentle arcs. Pulled back slightly (Loge 2026-12-30: "وجهها صار مقطوع") so
+// the full head incl. hair bun always stays inside frame with margin.
 const CAM = (t: number): { p: readonly [number, number, number]; l: readonly [number, number, number] } => {
   if (t < 6.26) { const k = ease(seg(t, 0, 6.26));
-    return { p: [lerp(0.55, 0.25, k), lerp(3.15, 2.95, k), lerp(9.1, 8.45, k)] as const,
-      l: [0.05, 2.32, 1.2] as const }; }
+    return { p: [lerp(0.55, 0.25, k), lerp(3.15, 2.95, k), lerp(9.55, 8.9, k)] as const,
+      l: [0.05, 2.38, 1.2] as const }; }
   if (t < 11.6) { const k = ease(seg(t, 6.26, 11.6));
-    return { p: [lerp(0.25, -1.0, k), lerp(2.95, 3.05, k), lerp(8.45, 8.8, k)] as const,
-      l: [0.0, 2.42, 1.2] as const }; }
+    return { p: [lerp(0.25, -1.0, k), lerp(2.95, 3.05, k), lerp(8.9, 9.25, k)] as const,
+      l: [0.0, 2.48, 1.2] as const }; }
   if (t < 16.85) { const k = ease(seg(t, 11.6, 16.85));
-    return { p: [lerp(-1.0, 0.9, k), 3.0, lerp(8.8, 8.95, k)] as const,
-      l: [0.05, 2.38, 0.9] as const }; }
+    return { p: [lerp(-1.0, 0.9, k), 3.0, lerp(9.25, 9.4, k)] as const,
+      l: [0.05, 2.44, 0.9] as const }; }
   const k = ease(seg(t, 16.85, 25.5));
-  return { p: [lerp(0.9, 0.05, k), lerp(3.0, 2.92, k), lerp(8.95, 8.45, k)] as const,
-    l: [0.02, 2.38, 1.1] as const };
+  return { p: [lerp(0.9, 0.05, k), lerp(3.0, 2.92, k), lerp(9.4, 8.9, k)] as const,
+    l: [0.02, 2.44, 1.1] as const };
 };
-// Captions (Loge 2026-12-30: "الكلام صغير ما ينشاف"): BIG bold short chunks,
-// max 4 words, one chunk at a time, current spoken word yellow. Chunk and
-// word timings derived proportionally (by character count) from each
-// narration segment in audio/timeline.json — no word-level timings exist.
-const CAP_SEGS: { start: number; dur: number; chunks: string[] }[] = [
-  { start: 0.15, dur: 3.225, chunks: ["You walked in here", "for a reason.", "It's gone."] },
-  { start: 3.555, dur: 2.529, chunks: ["Your brain files", "memories by room."] },
-  { start: 6.264, dur: 3.401, chunks: ["A doorway starts", "a new chapter,", "and closes", "the old one."] },
-  { start: 9.845, dur: 1.57, chunks: ["That's the", "doorway effect."] },
-  { start: 11.595, dur: 2.205, chunks: ["Like and subscribe", "if this happens", "to you!"] },
-  { start: 13.98, dur: 2.872, chunks: ["Walk back, and", "the room gives", "your thought back."] },
-  { start: 17.032, dur: 2.242, chunks: ["Charger!", "There it is."] },
-  { start: 19.454, dur: 5.336, chunks: ["Comment one, charger.", "Comment two, keys.", "What do you forget?"] },
+// Captions like WaveTown (Loge 2026-12-30: "الكلام يطلع ذي كذا" + "مو بوب"):
+// ONE word at a time, appearing instantly on its spoken beat — NO pop/bounce.
+// Bold white, dark outline, keyword words yellow. Word timings derived
+// proportionally (by character count) within each narration segment.
+const CAP_SEGS: { start: number; dur: number; text: string }[] = [
+  { start: 0.15, dur: 3.225, text: "You walked in here for a reason. It's gone." },
+  { start: 3.555, dur: 2.529, text: "Your brain files memories by room." },
+  { start: 6.264, dur: 3.401, text: "A doorway starts a new chapter, and closes the old one." },
+  { start: 9.845, dur: 1.57, text: "That's the doorway effect." },
+  { start: 11.595, dur: 2.205, text: "Like and subscribe if this happens to you!" },
+  { start: 13.98, dur: 2.872, text: "Walk back, and the room gives your thought back." },
+  { start: 17.032, dur: 2.242, text: "Charger! There it is." },
+  { start: 19.454, dur: 5.336, text: "Comment one, charger. Comment two, keys. What do you forget?" },
 ];
-type CapNow = { words: string[]; wordIdx: number; chunkStart: number };
+const KEYWORDS = new Set(["gone.", "brain", "doorway", "chapter,", "effect.", "Like",
+  "subscribe", "back,", "back.", "Charger!", "charger.", "one,", "two,", "keys.", "forget?"]);
+type CapNow = { word: string; keyword: boolean };
 function captionAt(t: number): CapNow | null {
   for (const s of CAP_SEGS) {
     if (t < s.start || t >= s.start + s.dur) continue;
-    const totalChars = s.chunks.reduce((a, c) => a + c.length, 0);
+    const words = s.text.split(" ");
+    const total = words.reduce((a, w) => a + w.length + 1, 0);
     let acc = s.start;
-    for (const chunk of s.chunks) {
-      const cdur = (s.dur * chunk.length) / totalChars;
-      if (t < acc + cdur) {
-        const words = chunk.split(" ");
-        const wChars = words.reduce((a, w) => a + w.length + 1, 0);
-        let wacc = acc, wordIdx = words.length - 1;
-        for (let i = 0; i < words.length; i++) {
-          const wdur = (cdur * (words[i].length + 1)) / wChars;
-          if (t < wacc + wdur) { wordIdx = i; break; }
-          wacc += wdur;
-        }
-        return { words, wordIdx, chunkStart: acc };
-      }
-      acc += cdur;
+    for (const w of words) {
+      const wdur = (s.dur * (w.length + 1)) / total;
+      if (t < acc + wdur) return { word: w, keyword: KEYWORDS.has(w) };
+      acc += wdur;
     }
   }
   return null;
@@ -747,8 +741,6 @@ const Inner: React.FC = () => {
 export const DoorwayStrong: React.FC = () => {
   const f = useCurrentFrame(); const t = f / 30; const { fps } = useVideoConfig();
   const cap = captionAt(t);
-  const capText = cap ? cap.words.join(" ") : "";
-  const capPop = cap ? Math.min(1, (t - cap.chunkStart) / 0.12) : 0;
   const voteAt = 19.6;
   return (
     <AbsoluteFill style={{ background: "#e8c8a8" }}>
@@ -757,23 +749,17 @@ export const DoorwayStrong: React.FC = () => {
         camera={{ fov: 40, near: 0.2, far: 120 }}>
         <Inner />
       </ThreeCanvas>
-      {cap ? <div style={{ position: "absolute", left: 36, right: 36, bottom: 272,
+      {cap ? <div style={{ position: "absolute", left: 36, right: 36, bottom: 540,
         textAlign: "center", pointerEvents: "none" }}>
-        <div style={{ display: "inline-block", maxWidth: 1008, padding: "16px 30px 20px",
-          borderRadius: 30, background: "rgba(24,12,6,0.42)",
-          transform: `scale(${0.92 + capPop * 0.08})`, opacity: 0.35 + capPop * 0.65,
-          // No WebkitTextStroke: on Linux runners (no Arial Black) the stroke
-          // ate the thin fallback font's fill -> hollow unreadable letters.
-          // Layered shadows give the dark outline instead.
+        <span style={{ display: "inline-block",
           fontFamily: "'DejaVu Sans', Arial, Helvetica, sans-serif", fontWeight: 900,
-          fontSize: capText.length > 16 ? 62 : capText.length > 12 ? 70 : 82,
-          lineHeight: 1.08, letterSpacing: 0.5,
-          textShadow: "4px 4px 0 #241208, -4px 4px 0 #241208, 4px -4px 0 #241208, " +
-            "-4px -4px 0 #241208, 0 6px 0 #241208, 0 14px 28px rgba(0,0,0,0.55)" }}>
-          {cap.words.map((w, i) => <span key={i} style={{ display: "inline-block",
-            margin: "0 0.2em", color: i === cap.wordIdx ? "#ffd23f" : "#fff",
-            transform: i === cap.wordIdx ? "scale(1.1)" : "scale(1)" }}>{w}</span>)}
-        </div>
+          fontSize: cap.word.length > 9 ? 88 : cap.word.length > 6 ? 104 : 122,
+          lineHeight: 1.05, letterSpacing: 0.5,
+          color: cap.keyword ? "#ffd23f" : "#ffffff",
+          textShadow: "5px 5px 0 #241208, -5px 5px 0 #241208, 5px -5px 0 #241208, " +
+            "-5px -5px 0 #241208, 0 7px 0 #241208, 0 16px 30px rgba(0,0,0,0.55)" }}>
+          {cap.word}
+        </span>
       </div> : null}
       {t >= voteAt ? <div style={{ position: "absolute", left: 0, right: 0, bottom: 96,
         display: "flex", justifyContent: "center", gap: 240 }}>
