@@ -1,0 +1,218 @@
+name: Render Cocajola Wave CHUNKED (Blender)
+# Chunked replacement for the single-job final render that timed out
+# (run 52451430114: final job cancelled after >5h50m, no artifact).
+# prep (voice once) -> matrix of frame-range chunks -> assemble --only-post.
+# Engine supports this natively: bounce/run.py --frames a-b renders a subset
+# of one segment (SEG env selects the segment); story_render.py --only-post
+# then does join/grade/word-captions/audio-mix/encode exactly as `final`.
+"on":
+  workflow_dispatch:
+    inputs:
+      res:
+        description: "Resolution (2160x3840 = native 4K vertical, NOT recommended, see README-CHUNKED.md)"
+        type: choice
+        options:
+          - "1080x1920"
+          - "2160x3840"
+        default: "1080x1920"
+      samples:
+        description: "Eevee TAA samples (final quality = 24; use 8 if you insist on 4K)"
+        type: string
+        default: "24"
+      frames_per_chunk:
+        description: "Frames per parallel chunk job (8 at 1080p; use 2-3 at 4K)"
+        type: string
+        default: "8"
+permissions:
+  contents: read
+env:
+  ENGINE_REPO: https://github.com/CocajolaOffical/town-story-engine.git
+  ENGINE_COMMIT: 709befbdfc002d8065014fffa1e86fe174f5b930
+  CLIP: engine/bounce/clips/wave_town
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Engine at inspected commit + voice ONCE
+        run: |
+          git clone "$ENGINE_REPO" engine
+          cd engine
+          git checkout "$ENGINE_COMMIT"
+          pip install -r requirements.txt kokoro-onnx
+          cp ../cocajola-wave/settings.json settings.json
+          python make_video.py new wave_town --script ../cocajola-wave/script.txt
+          cp ../cocajola-wave/plan.json bounce/clips/wave_town/plan.json
+          python make_video.py voice wave_town --target 35
+          python make_video.py check wave_town 2>&1 | tee ../check-chunked.log || true
+      - name: Build chunk matrix from real segment timings
+        id: matrix
+        env:
+          FRAMES_PER_CHUNK: ${{ inputs.frames_per_chunk }}
+        run: |
+          python - <<'PY'
+          import importlib.util, json, os
+          clip = os.path.abspath(os.environ["CLIP"])
+          spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story.py"))
+          story = importlib.util.module_from_spec(spec); spec.loader.exec_module(story)
+          per = max(1, int(os.environ["FRAMES_PER_CHUNK"]))
+          chunks, segments = [], []
+          for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
+              f0, f1 = story.frames_of(t0, t1)
+              n = f1 - f0
+              segments.append({"seg": i, "name": name, "frames": n})
+              for a in range(1, n + 1, per):
+                  chunks.append({"seg": i, "start": a, "end": min(a + per - 1, n)})
+          json.dump(segments, open("segments.json", "w"))
+          print("segments:", segments)
+          print("total frames:", sum(s["frames"] for s in segments), "chunks:", len(chunks))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write("matrix=" + json.dumps({"include": chunks}) + "\n")
+          PY
+      - name: Stage prep artifact (shared timings + voice for every chunk)
+        run: |
+          mkdir -p prep_out/audio
+          cp "$CLIP/timings.json" "$CLIP/script.txt" "$CLIP/plan.json" "$CLIP/story.py" prep_out/
+          cp "$CLIP/audio/vo.wav" prep_out/audio/
+          cp segments.json check-chunked.log prep_out/
+          ls -R prep_out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaveTown-prep
+          path: prep_out
+          if-no-files-found: error
+  chunk:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Blender tarball + pip
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/blender.tar.xz
+            ~/.cache/pip
+          key: blender-5.0.1-pip-engine-709befb
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6
+      - name: Blender 5.0.1
+        run: |
+          if [ ! -s /tmp/blender.tar.xz ]; then
+            curl -L -o /tmp/blender.tar.xz https://download.blender.org/release/Blender5.0/blender-5.0.1-linux-x64.tar.xz
+          fi
+          mkdir -p /tmp/blender
+          tar -xf /tmp/blender.tar.xz -C /tmp/blender --strip-components=1
+          /tmp/blender/blender --version
+      - name: Engine at inspected commit
+        run: |
+          git clone "$ENGINE_REPO" engine
+          cd engine
+          git checkout "$ENGINE_COMMIT"
+          pip install -r requirements.txt
+          cp ../cocajola-wave/settings.json settings.json
+          mkdir -p bounce/clips/wave_town/audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: WaveTown-prep
+          path: engine/bounce/clips/wave_town
+      - name: Render segment ${{ matrix.seg }} frames ${{ matrix.start }}-${{ matrix.end }}
+        working-directory: engine
+        env:
+          BLENDER: /tmp/blender/blender
+          SEG: ${{ matrix.seg }}
+        run: |
+          xvfb-run -a python bounce/run.py bounce/clips/wave_town/story.py \
+            --fps 24 --res "${{ inputs.res }}" --samples "${{ inputs.samples }}" \
+            --quality final --sheet-only \
+            --out "bounce/clips/wave_town/segs/${{ matrix.seg }}" \
+            --frames "${{ matrix.start }}-${{ matrix.end }}"
+          ls "bounce/clips/wave_town/segs/${{ matrix.seg }}/frames" | wc -l
+      - name: Stage chunk artifact
+        run: |
+          mkdir -p "chunk_out/segs/${{ matrix.seg }}/frames"
+          cp "$CLIP/segs/${{ matrix.seg }}/frames/"*.png "chunk_out/segs/${{ matrix.seg }}/frames/"
+          cp "$CLIP/segs/${{ matrix.seg }}/bake.json" "chunk_out/segs/${{ matrix.seg }}/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wave-chunk-s${{ matrix.seg }}-${{ matrix.start }}-${{ matrix.end }}
+          path: chunk_out
+          if-no-files-found: error
+  assemble:
+    needs: [prep, chunk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Engine at inspected commit (post only, no Blender)
+        run: |
+          git clone "$ENGINE_REPO" engine
+          cd engine
+          git checkout "$ENGINE_COMMIT"
+          pip install -r requirements.txt
+          cp ../cocajola-wave/settings.json settings.json
+          mkdir -p bounce/clips/wave_town/audio
+      - uses: actions/download-artifact@v4
+        with:
+          name: WaveTown-prep
+          path: engine/bounce/clips/wave_town
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wave-chunk-*
+          path: engine/bounce/clips/wave_town
+          merge-multiple: true
+      - name: Verify every segment frame count before post
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          clip = os.environ["CLIP"]
+          segments = json.load(open(os.path.join(clip, "segments.json")))
+          total = 0
+          for s in segments:
+              got = len(glob.glob(os.path.join(clip, "segs", str(s["seg"]), "frames", "*.png")))
+              bake = os.path.exists(os.path.join(clip, "segs", str(s["seg"]), "bake.json"))
+              print("seg", s["seg"], s["name"], got, "/", s["frames"], "bake:", bake)
+              assert got == s["frames"] and bake, "incomplete segment %s" % s["seg"]
+              total += got
+          print("ALL SEGMENTS COMPLETE, total frames:", total)
+          PY
+      - name: Assemble exactly as engine final post (grade+captions+audio+encode)
+        working-directory: engine
+        run: python bounce/tools/story_render.py bounce/clips/wave_town --only-post
+      - name: Collect final
+        run: |
+          mkdir -p out-final
+          cp "$CLIP/out.mp4" out-final/wave-final.mp4
+          cp "$CLIP"/sheet_*.jpg out-final/ 2>/dev/null || true
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-final.mp4 | tee out-final/probe.txt
+          ls -lh out-final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WaveTown-final
+          path: out-final
+          if-no-files-found: error
