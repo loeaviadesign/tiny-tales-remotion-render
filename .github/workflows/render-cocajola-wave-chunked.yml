@@ -216,12 +216,12 @@ jobs:
       - name: Collect final
         run: |
           mkdir -p out-final
-          cp "$CLIP/out.mp4" out-final/wave-final-fixed.mp4
+          cp "$CLIP/out.mp4" out-final/wave-shoe-fixed.mp4
           cp "$CLIP"/sheet_*.jpg out-final/ 2>/dev/null || true
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-final-fixed.mp4 | tee out-final/probe.txt
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate,codec_type -of default=noprint_wrappers=1 out-final/wave-shoe-fixed.mp4 | tee out-final/probe.txt
           ls -lh out-final
       - uses: actions/upload-artifact@v4
         with:
-          name: WaveTown-final-fixed
+          name: WaveTown-shoe-fixed
           path: out-final
           if-no-files-found: error
